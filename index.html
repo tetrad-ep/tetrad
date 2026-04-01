@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TETRAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="mist"></div>
+  <main class="app">
+    <header class="header">
+      <h1>TETRAD</h1>
+    </header>
+
+    <section id="spread" class="spread" aria-label="Tarot spread"></section>
+  </main>
+
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" aria-hidden="true">
+    <div class="overlay__panel">
+      <figure class="overlay__art">
+        <img id="overlayImage" src="" alt="The Fool artwork full view">
+      </figure>
+
+      <section class="overlay__text">
+        
+        <h2 id="overlayTitle">The Fool</h2>
+        <p class="overlay__subtitle">PYTKO x KIWI</p>
+        <div id="overlayBody" class="overlay__body"></div>
+        <div id="overlayActions" class="overlay__actions" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
