@@ -76,6 +76,8 @@ const cards = [
 ];
 
 const spread = document.getElementById("spread");
+const app = document.querySelector(".app");
+const mist = document.querySelector(".mist");
 const overlay = document.getElementById("overlay");
 const overlayImage = document.getElementById("overlayImage");
 const overlayTitle = document.getElementById("overlayTitle");
@@ -173,6 +175,25 @@ function hideOverlay() {
       overlay.classList.add("hidden");
     }
   }, 320);
+}
+
+function showEndScreen() {
+  hideOverlay();
+  app.classList.add("is-ended");
+  mist.classList.add("is-ended");
+
+  let endScreen = document.querySelector(".end-screen");
+
+  if (!endScreen) {
+    endScreen = document.createElement("div");
+    endScreen.className = "end-screen";
+    endScreen.innerHTML = `<p class="end-screen__text">There is no going back.</p>`;
+    document.body.appendChild(endScreen);
+  }
+
+  requestAnimationFrame(() => {
+    endScreen.classList.add("is-visible");
+  });
 }
 
 function renderSpread() {
@@ -274,6 +295,11 @@ overlayActions.addEventListener("click", (event) => {
 
   if (outcome.type === "close-page") {
     window.close();
+    window.setTimeout(() => {
+      if (!window.closed) {
+        showEndScreen();
+      }
+    }, 120);
   }
 });
 
