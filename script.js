@@ -30,7 +30,7 @@ const cards = [
     choices: [
       {
         label: "This is what I wanted",
-        outcome: { type: "external-link", url: "https://hypeddit.com/pytko/thefoolfeatkiwi" },
+        outcome: { type: "external-link", url: "https://hypeddit.com/pytkokiwi/thefool" },
       },
       {
         label: "This is why I left",
